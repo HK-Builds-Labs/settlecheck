@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settlement review · Settlecheck</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#152e38;font:15px system-ui;font-variant-numeric:tabular-nums}main,nav{max-width:1080px;margin:auto;padding:0 5%}header{background:#102e39;color:white}nav,.bar,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{height:70px;font-size:19px}b i{color:#7ee4c8}small{font-size:12px;letter-spacing:1.4px;font-weight:600}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1.6px;margin:42px 0 4px}p{color:#506873;margin:0 0 26px}article,.grid{background:white;border:1px solid #dce4e6;border-radius:14px}article{padding:21px;flex:1;min-width:145px}article:first-child{background:#104f50;color:white}strong{display:block;font-size:26px;margin-top:8px}.bar{margin:32px 0 14px}button,input{padding:10px 15px;border:1px solid #cfdadd;border-radius:9px;color:inherit;background:white;font:inherit}button{cursor:pointer}button[aria-pressed=true]{background:#153643;color:white}input{max-width:100%}.grid{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:16px;border-bottom:1px solid #edf1f3}th:first-child,td:last-child,th:last-child{text-align:left}thead{background:#e8eff1;font-size:13px}span{background:#fff1dc;color:#91470e;padding:5px 10px;border-radius:7px;font-size:13px;font-weight:600}.ok span{background:#dff6eb;color:#16604d}footer{padding:18px;color:#516875}#empty{text-align:center;padding:24px}
+</style>
+<header><nav><b><i>✓✓</i> Settlecheck</b><small>LOCAL REPORT</small></nav></header>
+<main><h1>Settlement review</h1><p>Compare order totals with recorded payments. Difference = paid − ordered.</p>
+<section><article>Needs review<strong>$issues</strong></article><article>Matched<strong>$matched</strong></article><article>Ordered<strong>$due</strong></article><article>Paid<strong>$paid</strong></article></section>
+<div class="bar"><div><button aria-pressed="true" data-kind="all">All ($count)</button> <button aria-pressed="false" data-kind="issue">Needs review</button></div><input type="search" aria-label="Find order ID" placeholder="Find order ID"></div>
+<div class="grid"><table><thead><tr><th>Order ID</th><th>Ordered</th><th>Paid</th><th>Difference</th><th>Status</th></tr></thead><tbody>$rows</tbody></table><div id="empty" hidden>No orders found</div></div>
+<footer aria-live="polite">$count orders · Totals include all rows</footer></main>
+<script>
+const input=document.querySelector('input'), buttons=document.querySelectorAll('button')
+function update(){
+ const term=input.value.trim().toLowerCase()
+ let shown=0
+ for(const row of document.querySelectorAll('tbody tr')){
+   row.hidden=(buttons[1].ariaPressed==='true' && row.classList.contains('ok')) || !row.cells[0].textContent.toLowerCase().includes(term)
+   if(!row.hidden) shown++
+ }
+ document.querySelector('#empty').hidden=shown!==0
+ document.querySelector('footer').textContent=shown+' of $count shown · Totals include all rows'
+}
+buttons.forEach(b=>b.onclick=()=>{
+ buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
+ update()
+})
+input.oninput=update
+update()
+</script></html>
